@@ -981,20 +981,22 @@ class _PhraseCard extends ConsumerWidget {
                         // With no bundle yet, Save asks for one first.
                         onPressed: limitReached || a.saving ? null : onSave,
                       ),
-                      if (limitReached)
+                      // The brackets matter: without them the `else` belongs to the
+                      // inner `if`, and "Change bundle" never shows.
+                      if (limitReached) ...[
                         if (AppConfig.purchaseLinks)
-                        Center(
-                          child: StButton(
-                            label: 'See plans',
-                            variant: StButtonVariant.ghost,
-                            size: StSize.sm,
-                            onPressed: () {
-                              Navigator.pop(context);
-                              GoRouter.of(context).go('/me/plan');
-                            },
+                          Center(
+                            child: StButton(
+                              label: 'See plans',
+                              variant: StButtonVariant.ghost,
+                              size: StSize.sm,
+                              onPressed: () {
+                                Navigator.pop(context);
+                                GoRouter.of(context).go('/me/plan');
+                              },
+                            ),
                           ),
-                        )
-                      else
+                      ] else
                         Center(
                           child: StButton(
                             label: 'Change bundle',

@@ -131,6 +131,14 @@ void main() {
     expect(find.text('بیرون رفتن'), findsOneWidget);
     expect(find.text('Say it: get owt uv'), findsOneWidget);
 
+    // The learner can also pick another bundle before saving.
+    await tester.tap(find.text('Change bundle'));
+    await tester.settle();
+    expect(find.text('Choose a bundle'), findsOneWidget);
+    await tester.tap(find.bySemanticsLabel('Close').last);
+    await tester.settle();
+    expect(find.text('Choose a bundle'), findsNothing);
+
     await tester.tap(find.text('Save to Stranger Things S2'));
     await tester.settle(const Duration(milliseconds: 100), 15);
     final create = backend.calls.lastWhere((c) => c.$1 == 'createPhrase').$2;
